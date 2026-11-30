@@ -266,3 +266,10 @@ body.public-games #game-view .game-top,body.public-games #game-view #exit-game{p
 body.public-games #setup-view .setup-card,body.public-games #setup-view .setup-card *{pointer-events:auto!important}
 body.public-games #setup-view #setup-back,body.public-games #setup-view #begin-game{position:relative!important;z-index:10!important;pointer-events:auto!important;cursor:pointer!important}
 body.public-games #game-view #countdown-overlay{z-index:55!important;pointer-events:none!important}
+
+/* Isolate the setup screen and keep every setup control above decorative layers */
+body.public-games #setup-view.active{position:relative!important;isolation:isolate!important;z-index:100!important;overflow:visible!important}
+body.public-games #setup-view.active .setup-card{position:relative!important;z-index:101!important;pointer-events:auto!important}
+body.public-games #setup-view.active .setup-card button{position:relative!important;z-index:102!important;pointer-events:auto!important;touch-action:manipulation!important;cursor:pointer!important}
+body.public-games #setup-view.active .setup-card:before,body.public-games #setup-view.active .setup-card:after{pointer-events:none!important}
+body.public-games #setup-view.active .mode-options button{min-height:54px}
