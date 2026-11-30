@@ -289,3 +289,5 @@ body.public-games #setup-view.active .mode-options button{min-height:54px}
 #setup-view .setup-card>.eyebrow{clear:both;padding-top:2px;margin-bottom:12px}
 #setup-view .setup-card>h1{clear:both;margin-top:8px}
 @media(max-width:600px){#setup-view .setup-card>.pvp-mode-button{float:right;margin-left:8px;padding:9px 11px;font-size:13px;min-height:40px}#setup-view .setup-card>#setup-back{font-size:14px;min-height:40px}}
+
+.pvp-name-label{font-weight:700;color:#334155;margin-bottom:-8px}.pvp-actions>#pvp-player-name{width:100%;box-sizing:border-box;border:1px solid #d7dfeb;border-radius:12px;padding:13px;font:inherit}.pvp-room-panel #pvp-start-game{width:100%;margin-top:18px;padding:14px;font-weight:800}.pvp-room-panel #pvp-start-game[hidden]{display:none!important}
