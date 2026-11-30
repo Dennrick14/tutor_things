@@ -273,3 +273,5 @@ body.public-games #setup-view.active .setup-card{position:relative!important;z-i
 body.public-games #setup-view.active .setup-card button{position:relative!important;z-index:102!important;pointer-events:auto!important;touch-action:manipulation!important;cursor:pointer!important}
 body.public-games #setup-view.active .setup-card:before,body.public-games #setup-view.active .setup-card:after{pointer-events:none!important}
 body.public-games #setup-view.active .mode-options button{min-height:54px}
+
+.results-extra{margin-top:14px}.results-extra .result-settings{grid-column:1/-1}.results-extra .result-settings strong{font-family:'DM Sans',sans-serif;font-size:17px;line-height:1.5;overflow-wrap:anywhere}
