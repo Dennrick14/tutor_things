@@ -59,10 +59,11 @@ async function pvpLeave(){if(pvpChannel&&supabaseClient){try{await supabaseClien
 async function pvpEnter(code,isHost){
  if(!supabaseClient)throw new Error('Supabase did not initialize. Refresh the page and try again.');
  await pvpLeave();pvpRoomCode=code;pvpIsHost=isHost;pvpSettings=isHost?pvpSettingsSnapshot():null;
- const channel=supabaseClient.channel('math-pvp-'+code,{config:{private:false,presence:{key:pvpPlayerId},broadcast:{self:false,ack:true}}});pvpChannel=channel;
- channel.on('presence',{event:'sync'},()=>{pvpRenderPlayers();const people=Object.values(channel.presenceState()).flat();const host=people.find(p=>p.host&&p.settings);if(host){pvpSettings=host.settings;document.getElementById('pvp-room-settings').textContent=pvpSettingsText(pvpSettings);}});
+ const channel=supabaseClient.channel('math-pvp-'+code,{config:{private:false,presence:{key:pvpPlayerId},broadcast:{self:false,ack:true}}});pvpChannel=channel;let resolveInitialPresence;const initialPresence=new Promise(resolve=>{resolveInitialPresence=resolve;});
+ channel.on('presence',{event:'sync'},()=>{resolveInitialPresence();pvpRenderPlayers();const people=Object.values(channel.presenceState()).flat();const host=people.find(p=>p.host&&p.settings);if(host){pvpSettings=host.settings;document.getElementById('pvp-room-settings').textContent=pvpSettingsText(pvpSettings);}});
  channel.on('broadcast',{event:'lobby-settings'},({payload})=>{if(payload?.settings){pvpSettings=payload.settings;document.getElementById('pvp-room-settings').textContent=pvpSettingsText(pvpSettings);}});
  await new Promise((resolve,reject)=>{let settled=false;const timer=setTimeout(()=>{if(!settled){settled=true;reject(new Error('Supabase Realtime did not respond. Check that Realtime is enabled for this project.'));}},15000);channel.subscribe((status,error)=>{if(status==='SUBSCRIBED'&&!settled){settled=true;clearTimeout(timer);resolve();}else if(['CHANNEL_ERROR','TIMED_OUT','CLOSED'].includes(status)&&!settled){settled=true;clearTimeout(timer);reject(new Error('Lobby connection failed ('+status+'). '+(error?.message||'Check Supabase Realtime settings and network access.')));}});});
+ await Promise.race([initialPresence,new Promise((_,reject)=>setTimeout(()=>reject(new Error('Lobby connected, but player presence did not sync. Please try again.')),8000))]);
  const people=Object.values(channel.presenceState()).flat();const unique=[...new Map(people.map(p=>[p.playerId,p])).values()];
  if(!isHost&&!unique.some(p=>p.host)){await pvpLeave();throw new Error('Lobby not found. Ask the host to create the lobby first and check the room code.');}
  if(unique.length>=5&&!unique.some(p=>p.playerId===pvpPlayerId)){await pvpLeave();throw new Error('This lobby is full. It can only hold 5 players.');}
