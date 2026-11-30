@@ -241,3 +241,10 @@ body.admin-only main>#game-detail-view.active *,body.admin-only main>#setup-view
 #targets button.target-answer{pointer-events:auto!important;position:absolute!important;z-index:21!important;touch-action:manipulation!important;cursor:pointer!important}
 #shooting-field{position:relative!important;z-index:1!important}
 #game-start-overlay[style*="display: none"]{pointer-events:none!important}
+
+/* Public games landing mode: show only the game catalog without authentication */
+body.public-games .app-shell{display:block!important;min-height:100vh!important}
+body.public-games .topbar,body.public-games #admin-view,body.public-games #admin-nav,body.public-games #student-nav,body.public-games .student-pill,body.public-games #login-view,body.public-games footer{display:none!important}
+body.public-games main>.view{display:none!important}
+body.public-games main>#games-view.active,body.public-games main>#game-detail-view.active,body.public-games main>#setup-view.active,body.public-games main>#game-view.active,body.public-games main>#results-view.active{display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
+body.public-games main>#games-view.active *,body.public-games main>#game-detail-view.active *,body.public-games main>#setup-view.active *,body.public-games main>#game-view.active *,body.public-games main>#results-view.active *{pointer-events:auto!important}
