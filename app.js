@@ -2,7 +2,7 @@ const views=[...document.querySelectorAll('.view')];
 const loginView=document.getElementById('login-view');
 const loginForm=document.getElementById('login-form');
 const loginError=document.getElementById('login-error');
-let supabaseClient=null;try{if(window.supabase?.createClient)supabaseClient=window.supabase.createClient('https://ufnmkcrgrrxphfqeesbi.supabase.co','sb_publishable_obGdljNPRBZbLPG90g1Wtw_txa9e6JT');}catch(initError){console.error('Supabase initialization failed:',initError);}
+let supabaseClient=null;try{if(window.supabase?.createClient)supabaseClient=window.supabase.createClient('https://ufnmkcrgrrxphfqeesbi.supabase.co','sb_publishable_obGdljNPRBZbLPG90g1Wtw_txa9e6JT',{realtime:{params:{log_level:'info'}}});}catch(initError){console.error('Supabase initialization failed:',initError);}
 let currentUser=null;
 // Always initialize in a clean logged-out state before restoring a valid session.
 document.body.classList.remove('admin-only','student-only','logged-out','login-visible');document.body.classList.add('public-games');document.querySelector('.app-shell').style.display='block';loginView.style.display='none';document.getElementById('admin-view').style.display='none';document.getElementById('admin-nav').style.display='none';document.getElementById('student-nav').style.display='none';document.querySelector('.student-pill').style.display='none';views.forEach(v=>v.classList.remove('active'));document.getElementById('games-view').classList.add('active');
