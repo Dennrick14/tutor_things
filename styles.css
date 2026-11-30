@@ -258,3 +258,11 @@ body.public-games main>#games-view.active *,body.public-games main>#game-detail-
 .shooting-game-card p{color:var(--muted);line-height:1.6;flex:1}
 .shooting-game-action{margin-top:14px;color:var(--purple);font-weight:800}
 @media(max-width:760px){.shooting-game-grid{grid-template-columns:1fr}.shooting-game-card{min-height:220px}}
+
+/* Keep gameplay controls above decorative layers and clickable */
+body.public-games #game-view .game-start-overlay{z-index:50!important;pointer-events:auto!important}
+body.public-games #game-view .game-start-card,body.public-games #game-view #game-start-button{position:relative!important;z-index:51!important;pointer-events:auto!important;cursor:pointer!important}
+body.public-games #game-view .game-top,body.public-games #game-view #exit-game{position:relative!important;z-index:60!important;pointer-events:auto!important}
+body.public-games #setup-view .setup-card,body.public-games #setup-view .setup-card *{pointer-events:auto!important}
+body.public-games #setup-view #setup-back,body.public-games #setup-view #begin-game{position:relative!important;z-index:10!important;pointer-events:auto!important;cursor:pointer!important}
+body.public-games #game-view #countdown-overlay{z-index:55!important;pointer-events:none!important}
