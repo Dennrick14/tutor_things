@@ -275,3 +275,5 @@ body.public-games #setup-view.active .setup-card:before,body.public-games #setup
 body.public-games #setup-view.active .mode-options button{min-height:54px}
 
 .results-extra{margin-top:14px}.results-extra .result-settings{grid-column:1/-1}.results-extra .result-settings strong{font-family:'DM Sans',sans-serif;font-size:17px;line-height:1.5;overflow-wrap:anywhere}
+
+.question-count-options{display:flex;gap:10px;flex-wrap:wrap}.custom-length-wrap{display:flex;align-items:end;gap:10px;flex-wrap:wrap;margin:12px 0 18px;padding:14px;border:1px solid var(--border);border-radius:14px;background:#f8f9fc}.custom-length-wrap[hidden]{display:none!important}.custom-length-wrap label{display:flex;flex-direction:column;gap:6px;flex:1;min-width:180px;font-weight:700}.custom-length-wrap input{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--border);border-radius:10px;font:inherit}.custom-length-wrap p{width:100%;margin:0;color:var(--muted);font-size:13px}
